@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基层智治学习专栏 — 赋能基层干部 · 智治服务万家</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ==================== 顶部导航 ==================== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">智治学苑</div>
+      <div class="logo-text">
+        <h1>基层智治学习专栏</h1>
+        <p>赋能基层干部 · 智治服务万家</p>
+      </div>
+    </div>
+    <div class="search-box" id="searchBox">
+      <input type="text" id="searchInput" placeholder="搜索视频课程、政策解读、工作技能..." autocomplete="off">
+      <span class="search-icon">&#128269;</span>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <nav class="quick-nav">
+      <button class="nav-btn active" data-view="home"><span class="nav-icon">&#9750;</span><span>首页</span></button>
+      <button class="nav-btn" data-view="all"><span class="nav-icon">&#9776;</span><span>全部课程</span></button>
+      <button class="nav-btn" data-view="favorite"><span class="nav-icon">&#10084;</span><span>收藏</span></button>
+      <button class="nav-btn" data-view="plan"><span class="nav-icon">&#9746;</span><span>学习计划</span></button>
+      <button class="nav-btn" data-view="progress"><span class="nav-icon">&#128200;</span><span>进度</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== 轮播横幅 ==================== -->
+<section class="banner" id="banner">
+  <div class="banner-slides" id="bannerSlides">
+    <div class="banner-slide" style="background:linear-gradient(135deg,#8b0000 0%,#c0392b 50%,#e74c3c 100%)">
+      <div class="banner-content">
+        <span class="banner-tag">&#9825; 推荐学习</span>
+        <h2>政治理论学习专题</h2>
+        <p>深入学习党的创新理论，筑牢基层执政根基。涵盖二十大精神、新党章解读等核心课程。</p>
+        <button class="banner-btn" data-cat="political">立即开始 &#10132;</button>
+      </div>
+    </div>
+    <div class="banner-slide" style="background:linear-gradient(135deg,#6c3483 0%,#8e44ad 50%,#a569bd 100%)">
+      <div class="banner-content">
+        <span class="banner-tag">&#10070; 精品栏目</span>
+        <h2>"老马工作法"系列课程</h2>
+        <p>传承推广"老马工作法"核心要义，提升基层群众工作本领。共12讲系统教学。</p>
+        <button class="banner-btn" data-cat="laoma">立即开始 &#10132;</button>
+      </div>
+    </div>
+    <div class="banner-slide" style="background:linear-gradient(135deg,#1a5276 0%,#2980b9 50%,#5dade2 100%)">
+      <div class="banner-content">
+        <span class="banner-tag">&#128228; 最新上线</span>
+        <h2>2024年基层政策解读专题</h2>
+        <p>惠民政策、乡村振兴资金管理办法、网格化管理新规等重点内容速学通。</p>
+        <button class="banner-btn" data-cat="policy">立即开始 &#10132;</button>
+      </div>
+    </div>
+  </div>
+  <div class="banner-dots" id="bannerDots"></div>
+</section>
+
+<!-- ==================== 分类导航 ==================== -->
+<section class="category-nav" id="categoryNav">
+  <div class="container">
+    <ul class="category-list">
+      <li class="cat-item active" data-cat="all">&#9670; 全部</li>
+      <li class="cat-item" data-cat="political">&#9851; 政治理论</li>
+      <li class="cat-item" data-cat="laoma">&#10070; 老马工作方法</li>
+      <li class="cat-item" data-cat="practice">&#9873; 基层实践论坛</li>
+      <li class="cat-item" data-cat="policy">&#128196; 政策解读</li>
+      <li class="cat-item" data-cat="skill">&#9997; 工作小技能</li>
+      <li class="cat-item" data-cat="case">&#128203; 典型案例</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 主体区域 ==================== -->
+<main class="main container">
+
+  <!-- ========== 首页 ========== -->
+  <div class="view active" id="homeView">
+
+    <!-- 学习概览卡片 -->
+    <section class="overview-section">
+      <div class="section-header"><h2>&#128200; 学习概览</h2></div>
+      <div class="overview-grid">
+        <div class="ov-card" id="ovWeek">
+          <div class="ov-num" id="ovWeekNum">0/5</div>
+          <div class="ov-label">本周完成</div>
+          <div class="ov-bar"><div class="ov-bar-fill" id="ovWeekBar" style="width:0%"></div></div>
+        </div>
+        <div class="ov-card" id="ovCompleted">
+          <div class="ov-num" id="ovCompletedNum">0</div>
+          <div class="ov-label">已完成课程</div>
+        </div>
+        <div class="ov-card" id="ovTotalMin">
+          <div class="ov-num" id="ovTotalMinNum">0min</div>
+          <div class="ov-label">累计学习时长</div>
+        </div>
+        <div class="ov-card" id="ovContinue">
+          <div class="ov-num" style="font-size:16px" id="ovContinueName">开始学习</div>
+          <div class="ov-label">继续上一课</div>
+          <button class="ov-btn" id="ovContinueBtn">&#10132;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热搜课程 -->
+    <section class="section">
+      <div class="section-header">
+        <h2><span>&#128293;</span>热门课程</h2>
+        <span class="hot-label">按学习人数排行</span>
+      </div>
+      <div class="video-grid" id="hotGrid"></div>
+    </section>
+
+    <!-- 政治理论 -->
+    <section class="section">
+      <div class="section-header">
+        <h2><span>&#9851;</span>政治理论学习</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="political">更多 &#10132;</a>
+      </div>
+      <div class="video-grid" id="theoryGrid"></div>
+    </section>
+
+    <!-- 老马工作法 -->
+    <section class="section">
+      <div class="section-header">
+        <h2><span>&#10070;</span>老马工作方法</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="laoma">更多 &#10132;</a>
+      </div>
+      <div class="video-grid" id="laomaGrid"></div>
+    </section>
+
+    <!-- 并排区域 -->
+    <div class="dual-section">
+      <section class="section">
+        <div class="section-header"><h2><span>&#128196;</span>部门业务政策解读</h2><a href="#" class="more-link" data-view="all" data-filter="policy">更多 &#10132;</a></div>
+        <div class="video-grid" id="policyGrid"></div>
+      </section>
+      <section class="section">
+        <div class="section-header"><h2><span>&#9997;</span>工作小技能</h2><a href="#" class="more-link" data-view="all" data-filter="skill">更多 &#10132;</a></div>
+        <div class="video-grid" id="skillGrid"></div>
+      </section>
+    </div>
+
+    <!-- 基层实践论坛 -->
+    <section class="section">
+      <div class="section-header">
+        <h2><span>&#9873;</span>基层实践论坛</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="practice">更多 &#10132;</a>
+      </div>
+      <div class="video-grid" id="practiceGrid"></div>
+    </section>
+
+    <!-- 典型案例 -->
+    <section class="section">
+      <div class="section-header">
+        <h2><span>&#128203;</span>典型案例</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="case">更多 &#10132;</a>
+      </div>
+      <div class="video-grid" id="caseGrid"></div>
+    </section>
+
+    <!-- 每周挑战 -->
+    <section class="section challenge-section">
+      <div class="section-header"><h2><span>&#127942;</span>每周学习挑战</h2></div>
+      <div class="challenge-card" id="challengeCard">
+        <div class="challenge-info">
+          <div class="challenge-title" id="challengeTitle">本期主题：夯实理论基础，提升服务群众能力</div>
+          <div class="challenge-desc" id="challengeDesc">本周完成指定栏目学习，即可获得结业徽章！</div>
+        </div>
+        <div class="challenge-progress" id="challengeProgress">
+          <div class="cp-header"><span>进度</span><span id="cpPct">0%</span></div>
+          <div class="cp-bar"><div class="cp-bar-fill" id="cpBarFill" style="width:0%"></div></div>
+          <div class="cp-detail" id="cpDetail">完成 0/5 节课</div>
+        </div>
+        <div class="challenge-tags" id="challengeTags"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== 全部课程 ========== -->
+  <div class="view" id="allView">
+    <div class="filter-bar">
+      <span class="filter-label">按栏目筛选：</span>
+      <button class="diff-btn active" data-levcat="all">&#9670; 全部</button>
+      <button class="diff-btn" data-levcat="political">&#9851;</button>
+      <button class="diff-btn" data-levcat="laoma">&#10070;</button>
+      <button class="diff-btn" data-levcat="practice">&#9873;</button>
+      <button class="diff-btn" data-levcat="policy">&#128196;</button>
+      <button class="diff-btn" data-levcat="skill">&#9997;</button>
+      <button class="diff-btn" data-levcat="case">&#128203;</button>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">按难度：</span>
+      <button class="diff-btn active" data-level="all">全部</button>
+      <button class="diff-btn" data-level="beginner">入门级</button>
+      <button class="diff-btn" data-level="intermediate">进阶级</button>
+      <button class="diff-btn" data-level="advanced">高级</button>
+    </div>
+    <p class="course-count" id="courseCount">共 0 门课程</p>
+    <div class="video-grid full-width" id="allGrid"></div>
+  </div>
+
+  <!-- ========== 收藏 ========== -->
+  <div class="view" id="favView">
+    <div class="empty-state" id="favEmpty">
+      <div class="empty-icon">&#10084;</div>
+      <p>暂无收藏课程</p>
+      <p class="empty-hint">浏览课程页面，点击视频卡片上的心形图标即可收藏</p>
+    </div>
+    <div class="video-grid" id="favGrid"></div>
+  </div>
+
+  <!-- ========== 学习计划 ========== -->
+  <div class="view" id="planView">
+    <div class="plan-container">
+      <h2 class="plan-title">&#9997;&#65039; 我的学习计划</h2>
+      <p class="plan-desc">制定个性化学习路径，每天进步一点点。选择您想学习的栏目和期望的学习节奏。</p>
+      <div class="plan-card">
+        <div class="plan-group"><label class="plan-label">选择学习栏目（可多选）</label><div class="plan-checks" id="planChecks"></div></div>
+        <div class="plan-group"><label class="plan-label">学习节奏</label>
+          <select class="plan-select" id="planSpeed">
+            <option value="30">轻松型 — 每天约30分钟</option>
+            <option value="60" selected>标准型 — 每天约1小时</option>
+            <option value="120">勤奋型 — 每天约2小时</option>
+            <option value="180">冲刺型 — 每天约3小时</option>
+          </select>
+        </div>
+        <button class="plan-generate" id="planGenerate">生成学习计划</button>
+        <div class="plan-result" id="planResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 学习进度 ========== -->
+  <div class="view" id="progressView">
+    <div class="progress-container">
+      <h2 class="plan-title">&#128200; 学习进度总览</h2>
+      <p class="plan-desc">查看各栏目的学习完成情况，查漏补缺。</p>
+      <div class="progress-grid" id="progressGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== 视频弹窗 ==================== -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="modal-player">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <span class="play-big">&#9654;</span>
+        <p>视频播放区域（对接实际视频源）</p>
+      </div>
+    </div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-actions">
+      <button class="action-btn" id="modalFavBtn">&#10084; 收藏</button>
+      <button class="action-btn" id="modalCompleteBtn">&#10003; 标记已完成</button>
+      <button class="action-btn" id="modalNextBtn">下一课 &#10132;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>基层智治学习专栏</h3>
+        <p>赋能基层干部 · 智治服务万家</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">关于我们</a><a href="#">使用说明</a><a href="#">技术支持</a><a href="#">意见反馈</a>
+      </div>
+      <div class="footer-stats">
+        <span class="stat-item"><b id="statCourses">0</b> 门课</span>
+        <span class="stat-item"><b id="statHours">0</b>h 视频</span>
+        <span class="stat-item"><b id="statUsers">12,860</b> 学员</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="data/courses.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
