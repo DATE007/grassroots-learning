@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>基层智治学习专栏 — 赋能基层干部 · 智治服务万家</title>
+  <title>基层智治学习专栏 — 筑牢政治能力 · 锻造实干本领</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
       <div class="logo-icon">智治学苑</div>
       <div class="logo-text">
         <h1>基层智治学习专栏</h1>
-        <p>赋能基层干部 · 智治服务万家</p>
+        <p>筑牢政治能力 · 锻造实干本领</p>
       </div>
     </div>
     <div class="search-box" id="searchBox">
@@ -38,26 +38,26 @@
   <div class="banner-slides" id="bannerSlides">
     <div class="banner-slide" style="background:linear-gradient(135deg,#8b0000 0%,#c0392b 50%,#e74c3c 100%)">
       <div class="banner-content">
-        <span class="banner-tag">&#9825; 推荐学习</span>
-        <h2>风险防控专题学习</h2>
-        <p>筑牢基层安全防线，提升风险防范与应急处置能力。涵盖防汛防台、信访维稳等核心课程。</p>
-        <button class="banner-btn" data-cat="risk">立即开始 &#10132;</button>
+        <span class="banner-tag">&#9888; 实战能力</span>
+        <h2>应急处突 — 筑牢风险防线</h2>
+        <p>准确识变、科学应变、主动求变，面对突发事件能够心中有数、分类施策、精准拆弹。涵盖风险识别、应急处置和善后处置三大能力模块。</p>
+        <button class="banner-btn" data-cat="emergency">立即开始 &#10132;</button>
       </div>
     </div>
     <div class="banner-slide" style="background:linear-gradient(135deg,#6c3483 0%,#8e44ad 50%,#a569bd 100%)">
       <div class="banner-content">
-        <span class="banner-tag">&#10070; 精品栏目</span>
-        <h2>"老马带小马"系列课程</h2>
-        <p>传承推广"老马工作法"核心要义，提升基层群众工作本领。共 12 讲系统教学。</p>
-        <button class="banner-btn" data-cat="laoma">立即开始 &#10132;</button>
+        <span class="banner-tag">&#10070; 传承品牌</span>
+        <h2>群众工作 · 老马带小马</h2>
+        <p>走好新时代党的群众路线，用群众喜闻乐见、易于接受的方法开展工作。"老马工作法"是重庆基层治理的宝贵财富，通过老马带小马已培养 7.8 万余名小马。</p>
+        <button class="banner-btn" data-cat="mass">立即开始 &#10132;</button>
       </div>
     </div>
     <div class="banner-slide" style="background:linear-gradient(135deg,#1a5276 0%,#2980b9 50%,#5dade2 100%)">
       <div class="banner-content">
-        <span class="banner-tag">&#128228; 最新上线</span>
-        <h2>助企兴业政策专题</h2>
-        <p>惠企政策解读、减税降费申报、创业担保贷款等重点内容速学通。</p>
-        <button class="banner-btn" data-cat="business">立即开始 &#10132;</button>
+        <span class="banner-tag">&#128427; 数智赋能</span>
+        <h2>数字化履职 — 锻造数字思维</h2>
+        <p:'不断提升用数据决策、用数据管理、用数据创新的水平，推进数字重庆建设。</p>
+        <button class="banner-btn" data-cat="digital">立即开始 &#10132;</button>
       </div>
     </div>
   </div>
@@ -69,13 +69,11 @@
   <div class="container">
     <ul class="category-list">
       <li class="cat-item active" data-cat="all">&#9670; 全部</li>
-      <li class="cat-item" data-cat="risk">&#9888; 风险防控</li>
-      <li class="cat-item" data-cat="laoma">&#10070; 老马带小马</li>
-      <li class="cat-item" data-cat="service">&#127805; 为民服务</li>
-      <li class="cat-item" data-cat="business">&#127975; 助企兴业</li>
-      <li class="cat-item" data-cat="party">&#9851; 党建统领</li>
-      <li class="cat-item" data-cat="platform">&#9776; 平台支撑</li>
-      <li class="cat-item" data-cat="digital">&#128427; 数重建设</li>
+      <li class="cat-item" data-cat="emergency">&#9888; 应急处突</li>
+      <li class="cat-item" data-cat="mass">&#10070; 群众工作·老马带小马</li>
+      <li class="cat-item" data-cat="digital">&#128427; 数字化履职</li>
+      <li class="cat-item" data-cat="decision">&#9851; 科学决策</li>
+      <li class="cat-item" data-cat="reform">&#127942; 改革攻坚</li>
     </ul>
   </div>
 </section>
@@ -111,6 +109,12 @@
       </div>
     </section>
 
+    <!-- 五大栏目概览 -->
+    <section class="section">
+      <div class="section-header"><h2>&#9733; 五大核心栏目</h2></div>
+      <div class="overview-grid" id="catOverviewGrid"></div>
+    </section>
+
     <!-- 热搜课程 -->
     <section class="section">
       <div class="section-header">
@@ -120,61 +124,48 @@
       <div class="video-grid" id="hotGrid"></div>
     </section>
 
-    <!-- 风险防控 -->
-    <section class="section">
+    <!-- 应急处突 -->
+    <section class="section section-highlight-red">
       <div class="section-header">
-        <h2><span>&#9888;</span>风险防控</h2>
-        <a href="#" class="more-link" data-view="all" data-filter="risk">更多 &#10132;</a>
+        <h2><span>&#9888;</span>一、应急处突</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="emergency">更多 &#10132;</a>
       </div>
-      <div class="video-grid" id="riskGrid"></div>
+      <p class="section-desc">筑牢风险防线，提升实战本领。涵盖<strong>风险识别能力、应急处置能力、善后处置能力</strong>三大模块。</p>
+      <div class="video-grid" id="emergencyGrid"></div>
     </section>
 
-    <!-- 老马带小马 -->
-    <section class="section">
+    <!-- 群众工作·老马带小马 -->
+    <section class="section section-highlight-purple">
       <div class="section-header">
-        <h2><span>&#10070;</span>老马带小马</h2>
-        <a href="#" class="more-link" data-view="all" data-filter="laoma">更多 &#10132;</a>
+        <h2><span>&#10070;</span>二、群众工作 · 老马带小马</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="mass">更多 &#10132;</a>
       </div>
-      <div class="video-grid" id="laomaGrid"></div>
+      <p class="section-desc">传承"老马"精神，走好新时代群众路线。涵盖<strong>矛盾纠纷化解、为民服务、助企兴业</strong>三大模块。</p>
+      <div class="video-grid" id="massGrid"></div>
     </section>
 
     <!-- 并排区域 -->
     <div class="dual-section">
       <section class="section">
-        <div class="section-header"><h2><span>&#127805;</span>为民服务</h2><a href="#" class="more-link" data-view="all" data-filter="service">更多 &#10132;</a></div>
-        <div class="video-grid" id="serviceGrid"></div>
+        <div class="section-header"><h2><span>&#128427;</span>三、数字化履职</h2><a href="#" class="more-link" data-view="all" data-filter="digital">更多 &#10132;</a></div>
+        <p class="section-desc-small">锻造数字思维，提升用数能力。涵盖<strong>数字化思维、数字化履职能力、数据洞察能力</strong>三大模块。</p>
+        <div class="video-grid" id="digitalGrid"></div>
       </section>
       <section class="section">
-        <div class="section-header"><h2><span>&#127975;</span>助企兴业</h2><a href="#" class="more-link" data-view="all" data-filter="business">更多 &#10132;</a></div>
-        <div class="video-grid" id="businessGrid"></div>
+        <div class="section-header"><h2><span>&#9851;</span>四、科学决策</h2><a href="#" class="more-link" data-view="all" data-filter="decision">更多 &#10132;</a></div>
+        <p class="section-desc-small">树立正确政绩观，坚持依法行政。涵盖<strong>正确政绩观、依法行政能力、廉洁自律能力</strong>三大模块。</p>
+        <div class="video-grid" id="decisionGrid"></div>
       </section>
     </div>
 
-    <!-- 党建统领 -->
-    <section class="section">
+    <!-- 改革攻坚 -->
+    <section class="section section-highlight-green">
       <div class="section-header">
-        <h2><span>&#9851;</span>党建统领</h2>
-        <a href="#" class="more-link" data-view="all" data-filter="party">更多 &#10132;</a>
+        <h2><span>&#127942;</span>五、改革攻坚</h2>
+        <a href="#" class="more-link" data-view="all" data-filter="reform">更多 &#10132;</a>
       </div>
-      <div class="video-grid" id="partyGrid"></div>
-    </section>
-
-    <!-- 平台支撑 -->
-    <section class="section">
-      <div class="section-header">
-        <h2><span>&#9776;</span>平台支撑</h2>
-        <a href="#" class="more-link" data-view="all" data-filter="platform">更多 &#10132;</a>
-      </div>
-      <div class="video-grid" id="platformGrid"></div>
-    </section>
-
-    <!-- 数重建设 -->
-    <section class="section">
-      <div class="section-header">
-        <h2><span>&#128427;</span>数重建设</h2>
-        <a href="#" class="more-link" data-view="all" data-filter="digital">更多 &#10132;</a>
-      </div>
-      <div class="video-grid" id="digitalGrid"></div>
+      <p class="section-desc">把握规律吃透精神，发扬斗争精神。涵盖<strong>把握规律能力、吃透精神能力、坚持斗争能力</strong>三大模块。</p>
+      <div class="video-grid" id="reformGrid"></div>
     </section>
 
     <!-- 每周挑战 -->
@@ -182,8 +173,8 @@
       <div class="section-header"><h2><span>&#127942;</span>每周学习挑战</h2></div>
       <div class="challenge-card" id="challengeCard">
         <div class="challenge-info">
-          <div class="challenge-title" id="challengeTitle">本期主题：夯实理论基础，提升服务群众能力</div>
-          <div class="challenge-desc" id="challengeDesc">本周完成指定栏目学习，即可获得结业徽章！</div>
+          <div class="challenge-title" id="challengeTitle">本期主题：夯实应急处突能力，提升基层实战本领</div>
+          <div class="challenge-desc" id="challengeDesc">本周完成应急处突栏目任意 5 节课学习，即可获得结业徽章！</div>
         </div>
         <div class="challenge-progress" id="challengeProgress">
           <div class="cp-header"><span>进度</span><span id="cpPct">0%</span></div>
@@ -200,13 +191,11 @@
     <div class="filter-bar">
       <span class="filter-label">按栏目筛选：</span>
       <button class="diff-btn active" data-levcat="all">&#9670; 全部</button>
-      <button class="diff-btn" data-levcat="risk">&#9888;</button>
-      <button class="diff-btn" data-levcat="laoma">&#10070;</button>
-      <button class="diff-btn" data-levcat="service">&#127805;</button>
-      <button class="diff-btn" data-levcat="business">&#127975;</button>
-      <button class="diff-btn" data-levcat="party">&#9851;</button>
-      <button class="diff-btn" data-levcat="platform">&#9776;</button>
+      <button class="diff-btn" data-levcat="emergency">&#9888;</button>
+      <button class="diff-btn" data-levcat="mass">&#10070;</button>
       <button class="diff-btn" data-levcat="digital">&#128427;</button>
+      <button class="diff-btn" data-levcat="decision">&#9851;</button>
+      <button class="diff-btn" data-levcat="reform">&#127942;</button>
     </div>
     <div class="filter-bar">
       <span class="filter-label">按难度：</span>
@@ -289,7 +278,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <h3>基层智治学习专栏</h3>
-        <p>赋能基层干部 · 智治服务万家</p>
+        <p>筑牢政治能力 · 锻造实干本领</p>
       </div>
       <div class="footer-links">
         <a href="#">关于我们</a><a href="#">使用说明</a><a href="#">技术支持</a><a href="#">意见反馈</a>
