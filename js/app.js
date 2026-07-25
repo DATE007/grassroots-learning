@@ -1,6 +1,7 @@
 /* =============================================================
    基层智治学习专栏 — 应用主逻辑
    五大核心栏目：应急处突、群众工作·老马带小马、数字化履职、科学决策、改革攻坚
+   每个一级栏目下显示二级子栏目和课程
    ============================================================= */
 (function () {
   'use strict';
@@ -13,8 +14,6 @@
     return r;
   }
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
-
-  /* ===== 渲染函数 ===== */
 
   /** 生成视频卡片 HTML */
   function cardHTML(c) {
@@ -43,6 +42,23 @@
             '<span class="card-level ' + levelCls[c.level] + '">' + levelMap[c.level] + '</span></div>' +
         '</div></div>'
     );
+  }
+
+  /** 渲染子栏目分组（一级栏目下的二级分类） */
+  function renderSubCats(catKey, containerId) {
+    var container = $('#' + containerId);
+    if (!container || !SUBCATE_MAP[catKey]) return;
+    var subcats = SUBCATE_MAP[catKey];
+    var html = '';
+    for (var key in subcats) {
+      var subName = subcats[key];
+      var subCourses = filterCat(COURSES, catKey).filter(function(c){ return c.subcat === key; });
+      if (!subCourses.length) continue;
+      html += '<div class="subcategory-block">' +
+        '<h3 class="subcategory-title">' + esc(subName) + '</h3>' +
+        '<div class="video-grid">' + subCourses.map(cardHTML).join('') + '</div></div>';
+    }
+    container.innerHTML = html;
   }
 
   /** 渲染五大栏目概览卡片 */
@@ -77,13 +93,8 @@
   /** 渲染全部区域 */
   function renderAll() {
     var hotGrid    = $('#hotGrid');
-    var emergencyGrid   = $('#emergencyGrid');
-    var massGrid        = $('#massGrid');
-    var digitalGrid     = $('#digitalGrid');
-    var decisionGrid    = $('#decisionGrid');
-    var reformGrid      = $('#reformGrid');
-    var allGrid        = $('#allGrid');
-    var favGrid        = $('#favGrid');
+    var allGrid    = $('#allGrid');
+    var favGrid    = $('#favGrid');
 
     /* 热门课程 */
     var hot = COURSES.slice().sort(function(a,b){ return b.views - a.views; }).slice(0,6);
@@ -94,12 +105,12 @@
         '<span class="hot-name">' + esc(c.title) + '</span><span class="hot-views">' + c.views.toLocaleString() + '次学习</span></div>';
     }).join('');
 
-    /* 各分类区域 */
-    emergencyGrid.innerHTML = filterCat(COURSES,'emergency').slice(0,4).map(cardHTML).join('');
-    massGrid.innerHTML      = filterCat(COURSES,'mass').slice(0,4).map(cardHTML).join('');
-    digitalGrid.innerHTML   = filterCat(COURSES,'digital').slice(0,3).map(cardHTML).join('');
-    decisionGrid.innerHTML  = filterCat(COURSES,'decision').slice(0,3).map(cardHTML).join('');
-    reformGrid.innerHTML    = filterCat(COURSES,'reform').map(cardHTML).join('');
+    /* 渲染各一级栏目下的子栏目 */
+    renderSubCats('emergency', 'emergencySubCats');
+    renderSubCats('mass',      'massSubCats');
+    renderSubCats('digital',   'digitalSubCats');
+    renderSubCats('decision',  'decisionSubCats');
+    renderSubCats('reform',    'reformSubCats');
 
     /* 全部课程（含筛选） */
     var pool = APP.levelFilter === 'all' ? COURSES : COURSES.filter(function(c){ return c.level === APP.levelFilter; });
@@ -138,7 +149,6 @@
     } else {
       $('#ovContinueName').textContent = '开始学习';
     }
-    /* 继续上一课 */
     var btn = $('#ovContinueBtn');
     if(btn){
       btn.onclick = function(){

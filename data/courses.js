@@ -103,6 +103,36 @@ var COURSES = [
 { id:97, cat:'reform', subcat:'struggle', title:'斗争能力（二）原则坚守与策略方法并重', desc:'在坚持底线思维的前提下灵活运用策略。', duration:44, level:'advanced', author:'党校 · 王教授', views:2540 },
 { id:98, cat:'reform', subcat:'struggle', title:'斗争能力（三）推动思想观念、生产方式变革创新', desc:'破除思维定势和路径依赖，激发改革内生动力。', duration:46, level:'advanced', author:'改革办 · 李主任', views:2180 },
 
+// 子栏目映射表（用于展示）
+var SUBCATE_MAP = {
+  emergency: {
+    risk:     '风险识别能力',
+    disposal: '应急处置能力',
+    followup: '善后处置能力'
+  },
+  mass: {
+    conflict:   '矛盾纠纷化解',
+    service:    '为民服务能力',
+    enterprise: '助企兴业能力'
+  },
+  digital: {
+    thinking: '数字化思维',
+    ability:  '数字化履职能力',
+    insight:  '数据洞察能力'
+  },
+  decision: {
+    values:   '正确政绩观',
+    law:      '依法行政能力',
+    integrity:'廉洁自律能力',
+    strategic:'战略眼光培养'
+  },
+  reform: {
+    laws:     '把握规律能力',
+    spirit:   '吃透精神能力',
+    struggle: '坚持斗争能力'
+  }
+};
+
 // 栏目顺序定义
 var CAT_ORDER = ['emergency','mass','digital','decision','reform'];
 
