@@ -53,16 +53,17 @@
   /** 渲染全部区域 */
   function renderAll() {
     var hotGrid     = $('#hotGrid');
-    var theoryGrid  = $('#theoryGrid');
+    var riskGrid    = $('#riskGrid');
     var laomaGrid   = $('#laomaGrid');
-    var policyGrid  = $('#policyGrid');
-    var skillGrid   = $('#skillGrid');
-    var practiceGrid= $('#practiceGrid');
-    var caseGrid    = $('#caseGrid');
+    var serviceGrid = $('#serviceGrid');
+    var businessGrid= $('#businessGrid');
+    var partyGrid   = $('#partyGrid');
+    var platformGrid= $('#platformGrid');
+    var digitalGrid = $('#digitalGrid');
     var allGrid     = $('#allGrid');
     var favGrid     = $('#favGrid');
 
-    /* 热门课程（按 views 降序取前6） */
+    /* 热门课程（按 views 降序取前 6） */
     var hot = COURSES.slice().sort(function(a,b){ return b.views - a.views; }).slice(0,6);
     hotGrid.innerHTML = hot.map(function(c,i){
       var colors = ['#c0392b','#e67e22','#f1c40f','#27ae60','#2980b9','#8e44ad'];
@@ -74,12 +75,13 @@
     }).join('');
 
     /* 各分类区域 */
-    theoryGrid.innerHTML   = filterCat(COURSES,'political').slice(0,4).map(cardHTML).join('');
-    laomaGrid.innerHTML    = filterCat(COURSES,'laoma').slice(0,4).map(cardHTML).join('');
-    policyGrid.innerHTML   = filterCat(COURSES,'policy').slice(0,3).map(cardHTML).join('');
-    skillGrid.innerHTML    = filterCat(COURSES,'skill').slice(0,3).map(cardHTML).join('');
-    practiceGrid.innerHTML = filterCat(COURSES,'practice').map(cardHTML).join('');
-    caseGrid.innerHTML     = filterCat(COURSES,'case').map(cardHTML).join('');
+    riskGrid.innerHTML   = filterCat(COURSES,'risk').slice(0,4).map(cardHTML).join('');
+    laomaGrid.innerHTML  = filterCat(COURSES,'laoma').slice(0,4).map(cardHTML).join('');
+    serviceGrid.innerHTML= filterCat(COURSES,'service').slice(0,3).map(cardHTML).join('');
+    businessGrid.innerHTML= filterCat(COURSES,'business').slice(0,3).map(cardHTML).join('');
+    partyGrid.innerHTML  = filterCat(COURSES,'party').slice(0,4).map(cardHTML).join('');
+    platformGrid.innerHTML = filterCat(COURSES,'platform').map(cardHTML).join('');
+    digitalGrid.innerHTML= filterCat(COURSES,'digital').map(cardHTML).join('');
 
     /* 全部课程（含筛选） */
     var pool = APP.levelFilter === 'all' ? COURSES : COURSES.filter(function(c){ return c.level === APP.levelFilter; });
@@ -129,7 +131,7 @@
 
   /** 渲染每周挑战 */
   function renderChallenge() {
-    var challenge = { title:'夯实理论基础，提升服务群众能力', desc:'本周完成政治理论或老马工作法栏目任意5节课，即可获得"理论学习标兵"徽章！', tags:['政治理论','老马工作法'] };
+    var challenge = { title:'夯实理论基础，提升服务群众能力', desc:'本周完成风险防控或老马带小马栏目任意 5 节课，即可获得"理论学习标兵"徽章！', tags:['风险防控','老马带小马'] };
     $('#challengeTitle').textContent  = '本期主题：' + challenge.title;
     $('#challengeDesc').textContent   = challenge.desc;
 
@@ -151,7 +153,7 @@
   function renderProgressPage() {
     var grid = $('#progressGrid');
     if (!grid) return;
-    var keys = ['political','laoma','practice','policy','skill','case'];
+    var keys = ['risk','laoma','service','business','party','platform','digital'];
     var html = '';
     for (var i=0; i<keys.length; i++) {
       var key = keys[i];
@@ -163,7 +165,7 @@
       }
       var pct = total ? Math.round(done/total*100) : 0;
       html += '<div class="pgr-card">' +
-        '<div class="pgr-cat-tag" style="background:' + cat.color + '">' + cat.name.substring(0,2) + '</div>' +
+        '<div class="pgr-cat-tag" style="background:' + cat.color + '">' + (cat.name.length > 2 ? cat.name.substring(0,2) : cat.name) + '</div>' +
         '<div class="pgr-info"><h4>' + cat.name + '</h4><p>共 ' + total + ' 节课，已完成 ' + done + ' 节</p>' +
           '<div class="pgr-bar"><div class="pgr-fill" style="width:' + pct + '%;background:' + cat.color + '"></div></div></div>' +
         '<div class="pgr-pct">' + pct + '%</div></div>';
@@ -315,11 +317,11 @@
 
   /* ===================== 学习计划 ===================== */
   function renderPlanChecks() {
-    var catOrder = ['political','laoma','practice','policy','skill','case'];
+    var catOrder = CAT_ORDER;
     var html = '';
     for (var i=0;i<catOrder.length;i++){
       var key = catOrder[i];
-      var checked = false; /* 默认全选 */
+      var checked = true; /* 默认全选 */
       html += '<div class="plan-check-item'+(checked?' checked':'')+'" data-cat="'+key+'">' +
         '<span class="plan-check-dot"></span>'+CATEGORIES[key].name+'</div>';
     }
